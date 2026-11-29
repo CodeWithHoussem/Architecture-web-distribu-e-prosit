@@ -44,3 +44,6 @@ Seconde instance d'un service Spring Boot :
 
 ## Capture du dashboard Eureka
 ![Dashboard Eureka](docs/eureka-dashboard.png)
+
+## Capture du dashboard Eureka
+![Dashboard Eureka](docs/c2.png)

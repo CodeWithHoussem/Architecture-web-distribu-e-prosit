@@ -41,3 +41,18 @@ test('unknown route returns 404 JSON', async () => {
 });
 
 // TODO (students): add tests for the Meeting CRUD endpoints.
+
+test('GET /health returns UP', async () => {
+  const res = await fetch(`${baseUrl}/health`);
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { status: 'UP' });
+});
+
+test('GET /info returns the name and version from package.json', async () => {
+  const pkg = require('../package.json');
+  const res = await fetch(`${baseUrl}/info`);
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.name, pkg.name);
+  assert.equal(body.version, pkg.version);
+});

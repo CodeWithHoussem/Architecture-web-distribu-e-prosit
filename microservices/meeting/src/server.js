@@ -15,7 +15,9 @@ const eurekaClient = new Eureka({
     ipAddr: '127.0.0.1',
     port: { $: PORT, '@enabled': true },
     vipAddress: 'meeting',
-    statusPageUrl: `http://${HOST}:${PORT}/swagger-ui`,
+    // Liens publiés dans Eureka : le lien de l'instance dans le dashboard ouvre /info
+    healthCheckUrl: `http://${HOST}:${PORT}/health`,
+    statusPageUrl: `http://${HOST}:${PORT}/info`,
     dataCenterInfo: {
       '@class': 'com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo',
       name: 'MyOwn',

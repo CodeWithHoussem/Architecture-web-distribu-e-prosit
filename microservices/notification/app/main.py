@@ -10,7 +10,7 @@ from contextlib import asynccontextmanager
 import py_eureka_client.eureka_client as eureka_client
 from fastapi import FastAPI
 
-from app.routers import notification
+from app.routers import health, notification
 
 logger = logging.getLogger("notification")
 
@@ -31,6 +31,9 @@ async def lifespan(_app: FastAPI):
                 app_name="NOTIFICATION",
                 instance_ip="127.0.0.1",
                 instance_port=PORT,
+                # URLs publiées dans Eureka : le lien de l'instance ouvre /info
+                health_check_url=f"http://127.0.0.1:{PORT}/health",
+                status_page_url=f"http://127.0.0.1:{PORT}/info",
             )
         except Exception as exc:  # le service reste utilisable sans Eureka
             logger.warning("Eureka registration failed: %s", exc)
@@ -60,6 +63,7 @@ app = FastAPI(
 )
 
 app.include_router(notification.router)
+app.include_router(health.router)
 
 # TODO (students): if you add other routers, include them here.
 
